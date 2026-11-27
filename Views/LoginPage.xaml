@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:vm="clr-namespace:AuthSeguridad.ViewModels"
+             x:Class="AuthSeguridad.Views.LoginPage"
+             x:DataType="vm:LoginViewModel"
+             Title="Iniciar Sesión"
+             Shell.NavBarIsVisible="False">
+
+    <Grid Padding="20" VerticalOptions="Center">
+        <ActivityIndicator IsRunning="{Binding EstaCargando}" IsVisible="{Binding EstaCargando}"
+                           HorizontalOptions="Center" VerticalOptions="Center" />
+
+        <VerticalStackLayout Spacing="15" MaximumWidthRequest="400" HorizontalOptions="Center">
+            <Label Text="🔐 AuthSeguridad" FontSize="28" FontAttributes="Bold"
+                   HorizontalOptions="Center" Margin="0,0,0,20" />
+
+            <Label Text="Usuario" FontAttributes="Bold" />
+            <Entry Text="{Binding Username}" Placeholder="Ej: emilys" />
+
+            <Label Text="Contraseña" FontAttributes="Bold" />
+            <Entry Text="{Binding Password}" Placeholder="Contraseña" IsPassword="True" />
+
+            <Button Text="Iniciar Sesión" Command="{Binding LoginCommand}"
+                    BackgroundColor="#512BD4" TextColor="White" FontSize="16" Margin="0,10,0,0" />
+        </VerticalStackLayout>
+    </Grid>
+</ContentPage>
